@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #111111;
+  --color-bg: #FAFAFA;
+  --color-accent-red: #E63946;
+  --color-accent-orange: #F4A261;
+  --color-accent-teal: #2A9D8F;
+  --color-grey-light: #E9ECEF;
+  --color-grey-mid: #ADB5BD;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply border-2 border-ink bg-white p-4 relative transition-all;
+  }
+  
+  .bold-heading {
+    @apply font-black uppercase tracking-tighter leading-none;
+  }
+  
+  .stats-th {
+    @apply text-left border-b-2 border-ink py-2 uppercase font-extrabold text-xs;
+  }
+  
+  .stats-td {
+    @apply py-3 border-b border-grey-light text-[13px];
+  }
+
+  .markdown-body p {
+    @apply mb-4 leading-relaxed;
+  }
+  .markdown-body strong {
+    @apply font-black uppercase bg-yellow-200 px-1 text-ink;
+  }
+  .markdown-body ul {
+    @apply list-inside mb-4 space-y-2;
+  }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    @apply font-black uppercase mt-6 mb-3 border-b-2 border-ink inline-block;
+  }
+}
